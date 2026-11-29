@@ -8,8 +8,8 @@ import { useLanguage } from "../../context/LanguageContext";
 import "./GitHubStatsWidget.css";
 
 const GITHUB_USERNAME = "LeebSite";
-const CACHE_KEY        = "gh_stats_cache_v7";
-const CACHE_TTL        = 10 * 60 * 1000; // 10 menit
+const CACHE_KEY = "gh_stats_cache_v7";
+const CACHE_TTL = 10 * 60 * 1000; // 10 menit
 
 // Format helper
 const formatNumber = (n) => {
@@ -62,15 +62,15 @@ const CONTRIBUTIONS_QUERY = `
 `;
 
 async function fetchViaGraphQL(token) {
-  const now  = new Date();
+  const now = new Date();
   const from = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000).toISOString();
-  const to   = now.toISOString();
+  const to = now.toISOString();
 
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization:  `bearer ${token}`,
+      Authorization: `bearer ${token}`,
     },
     body: JSON.stringify({
       query: CONTRIBUTIONS_QUERY,
@@ -92,8 +92,8 @@ async function fetchViaREST() {
   ]);
   if (!userRes.ok) throw new Error("GitHub API error or rate limit exceeded");
 
-  const user   = await userRes.json();
-  const repos  = await reposRes.json();
+  const user = await userRes.json();
+  const repos = await reposRes.json();
 
   let totalStars = 0, totalForks = 0;
   repos.forEach(r => {
@@ -178,12 +178,12 @@ async function fetchGitHubStats() {
       totalStars,
       totalForks,
       contribs: {
-        total:    cal.totalContributions,
-        commits:  col.totalCommitContributions,
-        issues:   col.totalIssueContributions,
-        prs:      col.totalPullRequestContributions,
-        reviews:  col.totalPullRequestReviewContributions,
-        private:  col.restrictedContributionsCount,
+        total: cal.totalContributions,
+        commits: col.totalCommitContributions,
+        issues: col.totalIssueContributions,
+        prs: col.totalPullRequestContributions,
+        reviews: col.totalPullRequestReviewContributions,
+        private: col.restrictedContributionsCount,
       },
       bestDay: maxCount,
       avgPerDay,
@@ -229,11 +229,11 @@ function HeatCell({ count, date, maxCount }) {
 
 // ─── Contribution Heatmap ───
 function ContribHeatmap({ weeks, isEn }) {
-  const allDays  = weeks.flatMap(w => w.contributionDays);
+  const allDays = weeks.flatMap(w => w.contributionDays);
   const maxCount = Math.max(...allDays.map(d => d.contributionCount), 1);
-  const months   = isEn
-    ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-    : ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  const months = isEn
+    ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    : ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
   const monthLabels = [];
   let lastMonth = -1;
@@ -291,9 +291,9 @@ function ContribHeatmap({ weeks, isEn }) {
 
 export default function GitHubStatsWidget() {
   const { isEn } = useLanguage();
-  const [stats,      setStats]      = useState(null);
-  const [loading,    setLoading]    = useState(true);
-  const [error,      setError]      = useState(null);
+  const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
 
   const load = async (forceRefresh = false) => {
