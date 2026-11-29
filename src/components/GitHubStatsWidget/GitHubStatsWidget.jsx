@@ -444,17 +444,7 @@ export default function GitHubStatsWidget() {
       </div>
 
       {/* ─── Heatmap Section ─── */}
-      {calendar ? (
-        <ContribHeatmap weeks={calendar} isEn={isEn} />
-      ) : (
-        <div className="gh-fallback-img-wrap">
-          <img
-            src={`https://ghchart.rshah.org/216e39/${GITHUB_USERNAME}`}
-            alt="GitHub Contribution Chart"
-            className="gh-fallback-img"
-          />
-        </div>
-      )}
+      {calendar && <ContribHeatmap weeks={calendar} isEn={isEn} />}
 
       {/* ─── Private Note (if applicable) ─── */}
       {hasPrivate && (

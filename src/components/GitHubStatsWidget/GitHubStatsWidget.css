@@ -317,21 +317,6 @@
   color: #22c55e;
 }
 
-/* ─── Fallback Image ─── */
-.gh-fallback-img-wrap {
-  border-radius: 10px;
-  overflow: hidden;
-  padding: 10px;
-  background: var(--gh-heat-bg);
-  border: 1px solid var(--gh-heat-border);
-}
-
-.gh-fallback-img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 /* ─── Error State ─── */
 .gh-stats-card--error {
   display: flex;
