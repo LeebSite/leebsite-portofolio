@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   LuGithub, LuExternalLink, LuRefreshCw, LuShield, LuLock,
   LuCode, LuStar, LuGitFork, LuGitCommitHorizontal,
@@ -444,7 +444,17 @@ export default function GitHubStatsWidget() {
       </div>
 
       {/* ─── Heatmap Section ─── */}
-      {calendar && <ContribHeatmap weeks={calendar} isEn={isEn} />}
+      {calendar ? (
+        <ContribHeatmap weeks={calendar} isEn={isEn} />
+      ) : (
+        <div className="gh-fallback-img-wrap">
+          <img
+            src={`https://ghchart.rshah.org/216e39/${GITHUB_USERNAME}`}
+            alt="GitHub Contribution Chart"
+            className="gh-fallback-img"
+          />
+        </div>
+      )}
 
       {/* ─── Private Note (if applicable) ─── */}
       {hasPrivate && (

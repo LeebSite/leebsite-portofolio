@@ -1,4 +1,4 @@
-﻿/* ─── GitHub Stats Widget (Adaptive Dark & Light Mode) ─── */
+/* ─── GitHub Stats Widget (Adaptive Dark & Light Mode) ─── */
 
 :root {
   /* Light Theme Variables */
@@ -315,6 +315,25 @@
 
 .gh-stats-footer-note svg {
   color: #22c55e;
+}
+
+/* ─── Fallback Image ─── */
+.gh-fallback-img-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 10px;
+  background: var(--gh-heat-bg);
+  border: 1px solid var(--gh-heat-border);
+}
+
+.gh-fallback-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dark .gh-fallback-img {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 /* ─── Error State ─── */
